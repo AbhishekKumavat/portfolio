@@ -68,7 +68,9 @@ This site is deployed on Vercel. For your own deployment, follow these steps:
 ## 🤝 Contributing
 
 If you'd like to contribute or suggest improvements, feel free to open an issue or submit a pull request. All contributions are welcome!
-
-## 📄 License
+# 📄 License
 
 This project is open source and available under the [MIT License](LICENSE).
+=======
+# portfolio
+>>>>>>> f5a27771b5d5ff9b7a5866c008f88914c17721f3

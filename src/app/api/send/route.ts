@@ -3,7 +3,11 @@ import { config } from "@/data/config";
 import { Resend } from "resend";
 import { z } from "zod";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+let resend: Resend | null = null;
+
+if (process.env.RESEND_API_KEY) {
+  resend = new Resend(process.env.RESEND_API_KEY);
+}
 
 const Email = z.object({
   fullName: z.string().min(2, "Full name is invalid!"),
@@ -12,6 +16,11 @@ const Email = z.object({
 });
 export async function POST(req: Request) {
   try {
+    // Check if RESEND_API_KEY is available
+    if (!process.env.RESEND_API_KEY || !resend) {
+      return Response.json({ error: 'Missing RESEND_API_KEY environment variable' }, { status: 500 });
+    }
+
     const body = await req.json();
     console.log(body);
     const {
